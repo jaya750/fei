@@ -171,7 +171,9 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: rgba(8, 18, 12, 0.28);
+      background:
+        radial-gradient(120% 85% at 50% 45%, transparent 52%, rgba(8, 18, 12, 0.32) 100%),
+        linear-gradient(180deg, rgba(8, 18, 12, 0.52) 0%, rgba(8, 18, 12, 0.16) 28%, rgba(8, 18, 12, 0.12) 58%, rgba(8, 18, 12, 0.5) 100%);
     }
 
     .hero__meta {
@@ -242,6 +244,23 @@
       object-position: bottom center;
       pointer-events: none;
       filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.28));
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.28) 5%, rgba(0, 0, 0, 0.82) 13%, #000 22%);
+      mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.28) 5%, rgba(0, 0, 0, 0.82) 13%, #000 22%);
+    }
+
+    /* Gradasi lembut di belakang foto agar menyatu dengan latar. */
+    .hero__figure::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -14%;
+      z-index: 0;
+      width: 150%;
+      aspect-ratio: 1 / 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(216, 231, 189, 0.16) 0%, rgba(216, 231, 189, 0.06) 38%, rgba(8, 18, 12, 0) 68%);
+      pointer-events: none;
     }
 
     .social {
@@ -617,19 +636,31 @@
       position: relative;
       z-index: 2;
       padding: clamp(82px, 10vw, 140px) 0 clamp(170px, 17vw, 230px);
-      background: var(--green);
+      background:
+        radial-gradient(90% 70% at 12% 0%, rgba(216, 231, 189, 0.1), transparent 58%),
+        linear-gradient(180deg, #21402F 0%, #1D3A2C 48%, #162C21 100%);
       color: var(--white);
     }
 
     .projects .eyebrow { color: rgba(255, 255, 255, 0.58); }
 
     .projects__head {
+      position: relative;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: clamp(28px, 5vw, 72px);
       padding-bottom: clamp(22px, 3vw, 36px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .projects__head::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16) 45%, rgba(216, 231, 189, 0.06));
     }
 
     .projects__title {
@@ -657,27 +688,61 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(16px, 2.4vw, 32px);
       margin-top: clamp(38px, 6vw, 70px);
+      counter-reset: work;
     }
 
     .work-card {
+      counter-increment: work;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      aspect-ratio: 1 / 1.03;
+      display: block;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
-      border: 1.5px solid var(--white);
-      border-radius: 24px;
-      background: var(--green-deep);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 26px;
+      background: #122019;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.22);
+      isolation: isolate;
+      transition: border-color 0.3s ease;
+    }
+
+    .work-card:hover,
+    .work-card:focus-within { border-color: rgba(216, 231, 189, 0.5); }
+
+    .work-card::before {
+      content: "0" counter(work);
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 3;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(13, 19, 16, 0.32);
+      backdrop-filter: blur(6px);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      line-height: 1;
+    }
+
+    .work-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(13, 19, 16, 0.18) 0%, transparent 28%, transparent 52%, rgba(13, 19, 16, 0.55) 72%, rgba(13, 19, 16, 0.94) 100%);
+      pointer-events: none;
     }
 
     .js .work-card {
       opacity: 0;
       transform: translateY(16px);
-      transition: opacity 0.85s ease, transform 0.85s ease;
+      transition: opacity 0.85s ease, transform 0.85s ease, border-color 0.3s ease;
     }
 
-    .js .work-card:nth-child(2) { transition-delay: 0.1s; }
-    .js .work-card:nth-child(3) { transition-delay: 0.2s; }
+    .js .work-card:nth-child(2) { transition-delay: 0.1s, 0.1s, 0s; }
+    .js .work-card:nth-child(3) { transition-delay: 0.2s, 0.2s, 0s; }
 
     .js .work-card.is-in {
       opacity: 1;
@@ -685,47 +750,62 @@
     }
 
     .work-card__media {
-      position: relative;
-      flex: 0 0 74%;
+      position: absolute;
+      inset: 0;
       overflow: hidden;
-      clip-path: polygon(0 0, 100% 0, 100% 71%, 84% 71%, 84% 86%, 0 100%);
     }
 
     .work-card__media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.8s ease;
+      filter: saturate(0.92);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease;
     }
 
-    .work-card:hover .work-card__media img { transform: scale(1.03); }
+    .work-card:hover .work-card__media img,
+    .work-card:focus-within .work-card__media img {
+      transform: scale(1.045);
+      filter: saturate(1.02);
+    }
 
     .work-card__meta {
-      display: flex;
-      flex: 1;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 0 18px 16px;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      display: block;
+      padding: 24px 24px 22px;
+    }
+
+    .work-card__meta::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, var(--sage), rgba(216, 231, 189, 0));
     }
 
     .work-card__meta h3 {
-      max-width: 16ch;
-      font-size: clamp(0.92rem, 1.25vw, 1.12rem);
-      font-weight: 500;
+      max-width: none;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 2.7vw, 2.7rem);
+      font-weight: 400;
       letter-spacing: -0.01em;
-      line-height: 1.25;
-      text-transform: uppercase;
+      line-height: 0.92;
+      text-transform: none;
     }
 
     .work-card__label {
-      flex: none;
-      color: rgba(255, 255, 255, 0.62);
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.68);
       font-size: 0.58rem;
       font-weight: 400;
       letter-spacing: 0.11em;
       line-height: 1.5;
-      text-align: right;
+      text-align: left;
       text-transform: uppercase;
     }
 
@@ -738,20 +818,22 @@
       margin-top: -48px;
       padding: clamp(12px, 1.8vw, 24px);
       border-radius: 34px 34px 0 0;
-      background: var(--sage-soft);
+      background: linear-gradient(180deg, #162C21 0px, #244632 120px, var(--sage-soft) 320px, var(--sage-soft) 100%);
       box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.07);
     }
 
     .panel {
       display: flex;
       flex-direction: column;
-      min-height: clamp(660px, 88svh, 900px);
+      min-height: clamp(660px, 82svh, 800px);
       max-width: 1480px;
       margin-inline: auto;
       padding: clamp(30px, 4.6vw, 68px);
       border-radius: 30px;
-      background: var(--green-deep);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+      background:
+        radial-gradient(80% 60% at 50% 0%, rgba(216, 231, 189, 0.12), transparent 62%),
+        linear-gradient(165deg, #131F17 0%, #0D1310 48%, #182A1E 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 36px 80px rgba(13, 19, 16, 0.24);
       color: var(--white);
     }
 
@@ -871,36 +953,74 @@
       line-height: 1.68;
     }
 
+    .panel__status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: clamp(18px, 2vw, 24px) 0 0;
+      color: rgba(255, 255, 255, 0.64);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .panel__status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 4px rgba(216, 231, 189, 0.12);
+    }
+
+    .panel__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
     .panel__email {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-top: 20px;
-      padding: 0 0 4px;
-      border: 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-      background: none;
-      color: var(--white);
+      padding: 14px 20px;
+      border: 1px solid rgba(216, 231, 189, 0.28);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(216, 231, 189, 0.03));
+      color: rgba(255, 255, 255, 0.9);
       font-family: var(--font);
-      font-size: clamp(0.72rem, 0.85vw, 0.82rem);
+      font-size: clamp(0.7rem, 0.85vw, 0.8rem);
       font-weight: 500;
       letter-spacing: 0.04em;
       line-height: 1.4;
       cursor: pointer;
-      transition: border-color 0.25s ease, color 0.25s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
+    .panel__email svg { flex: none; opacity: 0.72; }
+
     .panel__email:hover,
-    .panel__email:focus-visible { border-bottom-color: var(--white); }
+    .panel__email:focus-visible {
+      border-color: rgba(216, 231, 189, 0.66);
+      background: linear-gradient(135deg, rgba(216, 231, 189, 0.14), rgba(216, 231, 189, 0.05));
+      color: var(--white);
+    }
 
     .panel__email.is-copied {
+      border-color: rgba(216, 231, 189, 0.6);
+      color: var(--sage);
       font-weight: 700;
       letter-spacing: 0.14em;
     }
 
     .panel__bottom {
       margin-top: auto;
-      padding-top: clamp(44px, 5.5vw, 80px);
+      padding-top: clamp(40px, 5vw, 72px);
     }
 
     .marquee {
@@ -908,6 +1028,8 @@
       padding: 20px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.17);
       border-bottom: 1px solid rgba(255, 255, 255, 0.17);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
     }
 
     .marquee__track {
@@ -928,7 +1050,7 @@
     .marquee__group img {
       width: auto;
       height: 25px;
-      opacity: 0.72;
+      opacity: 0.82;
       transition: opacity 0.25s ease;
     }
 
@@ -938,18 +1060,13 @@
       to { transform: translateX(-50%); }
     }
 
-    .panel__cta-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      grid-template-areas: "note wa note-right";
-      align-items: center;
+    .panel__footer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 24px;
-      margin-top: 28px;
+      padding-top: 22px;
     }
-
-    .panel__cta-row .panel__note:first-child { grid-area: note; }
-    .panel__cta-row .wa-button { grid-area: wa; }
-    .panel__cta-row .panel__note--right { grid-area: note-right; }
 
     .wa-button {
       display: inline-flex;
@@ -958,15 +1075,18 @@
       gap: 11px;
       padding: 16px 25px;
       border-radius: 999px;
-      background: var(--sage);
+      background: linear-gradient(135deg, #EEF6E0 0%, #D8E7BD 52%, #C6DC9F 100%);
       color: var(--green-deep);
       font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.13em;
       line-height: 1.3;
       text-transform: uppercase;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      box-shadow: 0 14px 32px rgba(216, 231, 189, 0.16);
+      transition: filter 0.3s ease, box-shadow 0.3s ease;
     }
+
+    .wa-button--panel { padding: 14px 24px; }
 
     .wa-button svg {
       width: 18px;
@@ -979,7 +1099,12 @@
       transition: transform 0.3s ease;
     }
 
-    .wa-button:hover { background: var(--white); }
+    .wa-button:hover,
+    .wa-button:focus-visible {
+      filter: brightness(1.04);
+      box-shadow: 0 18px 38px rgba(216, 231, 189, 0.24);
+    }
+
     .wa-button:hover svg { transform: translate(2px, -2px); }
 
     .panel__note {
@@ -1146,7 +1271,7 @@
         gap: 22px;
       }
 
-      .work-card__meta h3 { font-size: 1rem; }
+      .work-card__meta h3 { font-size: clamp(1.7rem, 6.5vw, 2.2rem); }
 
       .contact {
         margin-top: -32px;
@@ -1169,20 +1294,23 @@
       }
 
       .panel__lede { font-size: 0.92rem; }
-      .panel__email { margin-top: 16px; font-size: 0.68rem; }
+      .panel__status { font-size: 0.56rem; }
 
-      .panel__cta-row {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-          "wa"
-          "note"
-          "note-right";
-        justify-items: center;
-        gap: 18px;
-        margin-top: 22px;
+      .panel__actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 18px;
       }
 
       .wa-button { width: 100%; padding: 16px 20px; }
+      .wa-button--panel { padding: 15px 20px; }
+      .panel__email { justify-content: center; font-size: 0.68rem; }
+
+      .panel__footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
 
       .panel__note {
         font-size: 0.6rem;
@@ -1440,10 +1568,17 @@
               <strong>Bekerja sama.</strong>
             </h2>
             <p class="panel__lede">Saya terbuka untuk projek media sosial, fotografi, dan kerja sama konten. Ceritakan ide Anda — mari mulai dari percakapan singkat.</p>
-            <button class="panel__email" id="email-card" type="button" data-email="mhmdsyfie@gmail.com" aria-label="Salin alamat email mhmdsyfie@gmail.com" title="Klik untuk menyalin email">
-              <span id="email-value">mhmdsyfie@gmail.com</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v8.5A1.5 1.5 0 0 0 5 15h.5"/></svg>
-            </button>
+            <p class="panel__status"><span class="panel__status-dot" aria-hidden="true"></span>Tersedia untuk kerja sama · 2026</p>
+            <div class="panel__actions">
+              <a class="wa-button wa-button--panel" href="https://wa.me/6285161641199" target="_blank" rel="noopener">
+                Hubungi via WhatsApp
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+              <button class="panel__email" id="email-card" type="button" data-email="mhmdsyfie@gmail.com" aria-label="Salin alamat email mhmdsyfie@gmail.com" title="Klik untuk menyalin email">
+                <span id="email-value">mhmdsyfie@gmail.com</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v8.5A1.5 1.5 0 0 0 5 15h.5"/></svg>
+              </button>
+            </div>
           </div>
 
           <div class="panel__col panel__col--social">
@@ -1481,12 +1616,8 @@
             </div>
           </div>
 
-          <div class="panel__cta-row">
+          <div class="panel__footer">
             <p class="panel__note">© 2026 Muhammad Syafi’e<br><span>Banjarmasin, Indonesia</span></p>
-            <a class="wa-button" href="https://wa.me/6285161641199" target="_blank" rel="noopener">
-              Hubungi via WhatsApp
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
             <p class="panel__note panel__note--right">Portfolio 2026<br><span>Terbuka untuk kerja sama</span></p>
           </div>
         </div>

@@ -1,6 +1,8 @@
 # PRD – Web Portfolio Pribadi
 
-Versi 1.3 · Desember 2026 · Status: selesai, siap dipublikasikan
+Versi 1.4 · Desember 2026 · Status: selesai, siap dipublikasikan
+
+**Perubahan v1.4:** kartu kerja sama dan panel kontak didesain ulang. Kartu page 3 kini memakai foto penuh (edge to edge) dengan scrim gradasi gelap, nomor urut berbentuk pil, dan nama mitra serif di kiri bawah. Panel kontak memakai latar gradasi hijau tua, status ketersediaan, pasangan tombol WhatsApp + salin email di tengah, marquee logo dengan tepi memudar, dan footer dua kolom. Foto profil di hero diberi gradasi bawah agar menyatu dengan latar, ditambah glow sage lembut di belakangnya.
 
 **Perubahan v1.3:** slideshow hero diperbaiki agar keempat foto selalu tampil saat bergeser; logo sosial mengambang terus setelah muncul; foto hero dan profil memakai aset resolusi penuh beserta versi `.webp`; panel kontak memakai panggung sage muda, judul dua warna, dan tombol CTA sage agar lebih dekat dengan referensi.
 
@@ -35,8 +37,8 @@ Perangkat utama: HP (mayoritas dari sosmed) dan laptop.
 
 ## 3. Prinsip desain
 
-- **Dua warna saja: putih dan hijau.** Tidak ada gradasi, semua warna solid.
-- **Satu font:** Space Grotesk di semua teks. Hierarki dibuat lewat ketebalan (300, 400, 500, 700), bukan ganti font.
+- **Dua warna dasar: putih dan hijau.** Hijau boleh dipakai sebagai gradasi halus (hero, page 3, panel kontak) untuk memberi kedalaman; warna tetap tenang dan tidak mencolok.
+- **Dua font:** Space Grotesk untuk teks UI dan Instrument Serif untuk nama besar di hero serta nama mitra di kartu projek. Hierarki tetap dibuat lewat ukuran dan ketebalan.
 - **Efek tenang.** Gerakan pendek, lambat, tanpa blur berlebihan, tanpa garis dekoratif yang mengganggu. Mengikuti pengaturan "kurangi gerakan" milik perangkat.
 - **Kartu adalah bahasa visual utama:** kartu BASE dan kartu foto potongan; panel kontak memakai kolom tautan (lihat bagian 5).
 
@@ -45,14 +47,14 @@ Perangkat utama: HP (mayoritas dari sosmed) dan laptop.
 | Nama | Nilai | Dipakai untuk |
 |---|---|---|
 | Putih | `#FFFFFF` | Latar page 2, teks di atas hijau |
-| Hijau hutan | `#1D3A2C` | Latar page 3 |
-| Hijau tua | `#0D1310` | Panel kontak dan kartu foto |
-| Sage | `#D8E7BD` | Baris kedua judul kontak dan tombol CTA |
+| Hijau hutan | `#1D3A2C` | Latar page 3 (gradasi `#21402F` → `#162C21`) |
+| Hijau tua | `#0D1310` | Panel kontak dan scrim kartu foto |
+| Sage | `#D8E7BD` | Baris kedua judul kontak, tombol CTA, nomor kartu |
 | Sage muda | `#E9EFDF` | Panggung page 4 di sekeliling panel |
 | Kertas | `#F3F3EF` | Kartu BASE |
 | Teks gelap | `#111111` | Teks di atas putih |
-| Font | Space Grotesk | Semua teks |
-| Radius | 14 sampai 16 px (kartu kecil), 24 px (kartu foto), 30 px (panel) | |
+| Font | Space Grotesk, Instrument Serif | UI dan nama besar |
+| Radius | 14 sampai 16 px (kartu kecil), 26 px (kartu foto), 30 px (panel) | |
 
 ## 4. Struktur halaman
 
@@ -60,7 +62,7 @@ Perangkat utama: HP (mayoritas dari sosmed) dan laptop.
 
 - Latar: **4 foto alam** berganti otomatis tiap 5,5 detik dengan slide horizontal, titik penanda di bawah (di HP titik ada di atas).
 - Teks nama besar di tengah, di belakang foto.
-- Foto diri di tengah bawah, PNG tanpa background, menimpa teks nama.
+- Foto diri di tengah bawah, PNG tanpa background, menimpa teks nama. Tepi bawah foto memudar lewat mask gradasi agar menyatu dengan latar, dengan glow sage tipis di belakangnya.
 - 3 logo mengambang (TikTok, Instagram, Threads) di belakang foto.
   - Saat halaman dibuka, logo **keluar dari belakang foto** satu per satu, lalu terus mengambang naik-turun pelan.
   - Laptop: nama akun muncul otomatis saat kursor diarahkan (hover).
@@ -77,20 +79,20 @@ Perangkat utama: HP (mayoritas dari sosmed) dan laptop.
 
 ### Page 3 – Projek kerjasama
 
-- Latar hijau hutan, judul putih.
-- **3 kartu foto potongan** (lihat 5.2): foto, judul mitra, label jenis kerja sama dan tahun.
+- Latar hijau hutan bergradasi halus, judul putih, garis pemisah judul memudar ke kanan.
+- **3 kartu foto penuh** (lihat 5.2): foto mengisi seluruh kartu, scrim gradasi gelap di bawah, nomor urut pil di kiri atas, nama mitra serif dan label jenis kerja sama di kiri bawah.
 - Transisi dari page 2: perubahan warna putih ke hijau, isi muncul pelan.
 
 ### Page 4 – Kontak
 
-- Lembaran sage muda bersudut atas membulat naik menutupi page 3.
-- **Panel hijau tua** dengan sudut membulat berisi:
+- Lembaran sage muda bersudut atas membulat naik menutupi page 3. Tepi atas lembaran memakai gradasi hijau tua ke sage agar menyatu dengan page 3.
+- **Panel hijau tua bergradasi** dengan sudut membulat berisi:
   - Kiri atas: label **Halaman** dan daftar Beranda, Insight, Projek, Kontak.
-  - Tengah: judul dua warna "MARI / BEKERJA SAMA.", satu paragraf pendek, dan tombol salin email.
+  - Tengah: judul dua warna "MARI / BEKERJA SAMA.", satu paragraf pendek, status ketersediaan, lalu tombol **Hubungi via WhatsApp** dan tombol salin email berdampingan.
   - Kanan atas: label **Terhubung** dan tautan WhatsApp, Instagram, TikTok, Threads.
-  - Bawah: barisan logo mitra berjalan pelan, catatan kiri/kanan, dan tombol **Hubungi via WhatsApp** di tengah.
+  - Bawah: barisan logo mitra berjalan pelan dengan tepi memudar, lalu footer catatan kiri/kanan.
 - Tidak ada foto dan tanda tangan di panel.
-- Email disalin lewat tombol di tengah panel, bukan lagi kartu Email.
+- Email disalin lewat tombol pil di tengah panel, bukan lagi kartu Email.
 
 ## 5. Spesifikasi kartu (desain kartu dipertahankan)
 
